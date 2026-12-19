@@ -1,6 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { SequelizeModule } from '@nestjs/sequelize';
+import { BilletsModule } from './billets/billets.module';
+import { EvenementsModule } from './evenements/evenements.module';
 
 @Module({
   imports: [
@@ -19,6 +21,7 @@ import { SequelizeModule } from '@nestjs/sequelize';
       }),
     }),
     BilletsModule,
+    EvenementsModule,
   ],
 })
 export class AppModule {}
