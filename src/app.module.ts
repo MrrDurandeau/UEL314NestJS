@@ -17,7 +17,6 @@ import { EvenementsModule } from './evenements/evenements.module';
         password: config.get('DB_PASSWORD'),
         database: config.get('DB_NAME'),
         autoLoadModels: true,
-        synchronize: true,
       }),
     }),
     BilletsModule,

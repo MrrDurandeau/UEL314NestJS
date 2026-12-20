@@ -10,6 +10,7 @@ export class CreateEvenementDto {
   categorie: string;
 
   @IsDateString()
+  @IsNotEmpty()
   date: string;
 
   @IsString()

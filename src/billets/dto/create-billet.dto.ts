@@ -21,6 +21,7 @@ export class CreateBilletDto {
   prix: number;
 
   @IsDateString()
+  @IsNotEmpty()
   dateAchat: string;
 
   @IsOptional()
