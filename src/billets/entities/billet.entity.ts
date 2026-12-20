@@ -1,30 +1,30 @@
 import { Table, Column, Model, DataType, ForeignKey, BelongsTo } from 'sequelize-typescript';
 import { Evenement } from '../../evenements/entities/evenement.entity';
 
-@Table
+@Table({ tableName: 'Billets' })
 export class Billet extends Model {
 	@ForeignKey(() => Evenement)
 	@Column({ type: DataType.INTEGER, allowNull: false })
-	eventId: number;
+	declare eventId: number;
 
 	@Column({ type: DataType.STRING, allowNull: false })
-	client: string;
+	declare client: string;
 
 	@Column({ type: DataType.STRING, allowNull: true })
-	classe?: string;
+	declare classe?: string;
 
 	@Column({ type: DataType.STRING, allowNull: true })
-	type?: string;
+	declare type?: string;
 
 	@Column({ type: DataType.DECIMAL(10, 2), allowNull: false })
-	prix: string;
+	declare prix: string;
 
 	@Column({ type: DataType.DATE, allowNull: false })
-	dateAchat: Date;
+	declare dateAchat: Date;
 
 	@Column({ type: DataType.INTEGER, allowNull: true })
-	numeroPlace?: number;
+	declare numeroPlace?: number;
 
-	@BelongsTo(() => Evenement)
-	evenement: Evenement;
+	@BelongsTo(() => Evenement, { onDelete: 'CASCADE' })
+	declare evenement: Evenement;
 }

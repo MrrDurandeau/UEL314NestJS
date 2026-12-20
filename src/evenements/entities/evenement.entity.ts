@@ -1,26 +1,26 @@
 import { Table, Column, Model, DataType, HasMany } from 'sequelize-typescript';
 import { Billet } from '../../billets/entities/billet.entity';
 
-@Table
+@Table({ tableName: 'Evenements' })
 export class Evenement extends Model {
 	@Column({ type: DataType.STRING, allowNull: false })
-	type: string;
+	declare nom: string;
 	
 	@Column({ type: DataType.STRING, allowNull: false })
-	categorie: string;
+	declare categorie: string;
 	
 	@Column({ type: DataType.DATE, allowNull: false })
-	date: Date;
+	declare date: Date;
 	
 	@Column({ type: DataType.STRING, allowNull: false })
-	lieu: string;
+	declare lieu: string;
 	
 	@Column({ type: DataType.STRING, allowNull: false })
-	ville: string;
+	declare ville: string;
 	
 	@Column({ type: DataType.STRING, allowNull: true })
-	description?: string;
+	declare description?: string;
 	
-	@HasMany(() => Billet)
-	billets: Billet[];
+	@HasMany(() => Billet, { onDelete: 'CASCADE' })
+	declare billets: Billet[];
 }

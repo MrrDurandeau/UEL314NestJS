@@ -1,4 +1,4 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, ParseIntPipe, HttpCode } from '@nestjs/common';
 import { EvenementsService } from './evenements.service';
 import { CreateEvenementDto } from './dto/create-evenement.dto';
 import { UpdateEvenementDto } from './dto/update-evenement.dto';
@@ -18,17 +18,23 @@ export class EvenementsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.evenementsService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.evenementsService.findOne(id);
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateEvenementDto: UpdateEvenementDto) {
-    return this.evenementsService.update(+id, updateEvenementDto);
+  update(@Param('id', ParseIntPipe) id: number, @Body() updateEvenementDto: UpdateEvenementDto) {
+    return this.evenementsService.update(id, updateEvenementDto);
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.evenementsService.remove(+id);
+  @HttpCode(204)
+  remove(@Param('id', ParseIntPipe) id: number) {
+    return this.evenementsService.remove(id);
+  }
+  
+  @Get(':id/billets')
+  findBillets(@Param('id', ParseIntPipe) id: number) {
+	  return this.evenementsService.findBillets(id);
   }
 }
