@@ -1,3 +1,5 @@
+Lien vers la vidéo explicative : https://www.youtube.com/watch?v=xgEEONfu5W8
+
 Lancer le projet :
 
 git clone
