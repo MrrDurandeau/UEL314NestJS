@@ -23,7 +23,7 @@ GET /evenements/:id/billets
 
 POST /evenements
 
-PUT /evenements/:id
+PATCH /evenements/:id
 
 DELETE /evenements/:id
 
@@ -34,7 +34,7 @@ GET /billets/:id
 
 POST /billets
 
-PUT /billets/:id
+PATCH /billets/:id
 
 DELETE /billets/:id
 
